@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.3.1/core.css" />
+    <script type="module" src="https://pyscript.net/releases/2024.3.1/core.js"></script>
+    <title>Student Grade Calculator</title>
+    <style>
+        body{
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            margin: 0;
+            background-color: #F5EFE7;
+        }
+        .navbar{
+            background-color: #27548A;
+            padding: 10px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar a{
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 18px;
+            color: #FEFAF6;
+        }
+        .logo{
+            font-size: 23px;
+            color: #FEFAF6;
+            display: flex;
+        }
+        .logo img{
+            height: 72px;
+        }
+        .container{
+            margin: 38px auto;
+            max-width: 700px;
+        }
+        h1{
+            text-align: center;
+            font-size: 40px;
+            color: #131D4F;
+        }
+        button{
+            background-color: #DDA853;
+            color: whitesmoke;
+            border: none;
+            padding: 8px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-size: 16px;
+            border-radius: 9px;
+        }
+        select, button{
+            width: 100%;
+            margin-top: 15px;
+        }
+        select{
+            padding: 12px;
+            font-size: 15px;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+        .info-box{
+            margin-top: 38px;
+            padding: 25px;
+            display: none;
+            border-left: 6px solid #213555;
+            background-color: #DFD0B8;
+            font-size: 17px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation bar at the top of the page -->
+    <header class="navbar">
+        <div class="logo">
+            <img src="obmc.png">
+            <p>O.B Montessori Center</p>
+        </div>
+
+        <!-- Holds all the navigation links -->
+        <nav class="link">
+            <a href="index.html">Home</a>
+            <a href="GWA.html">Grade Calculator</a>
+            <a href="#">Clubs</a>
+        </nav>
+    </header>
+
+    <br>
+
+    <div class="container">
+        <h1>School Club Information</h1>
+
+        <!-- Label for the club dropdown menu -->
+        <label>Select a club:</label>
+
+        <!-- Dropdown list for selecting a club -->
+        <select id="clubs">
+            <option value="">-- Select --</option>
+            <option value="robotics">Robotics Club</option>
+            <option value="mathematics">Mathematics Club</option>
+            <option value="science">Science Club</option>
+            <option value="music">Music Club</option>
+            <option value="art">Art Club</option>
+        </select>
+
+        <!-- The button that would trigger the showClub once clicked -->
+        <button onclick="showClub()">Show Club Information</button>
+
+        <!-- The container where the club's information will be displayed -->
+        <div class="info-box" id="infoBox"></div>
+    </div>
+
+    <!-- Script that contains and displays the information for each club -->
+    <script>
+        function showClub() {
+            let club = document.getElementById("clubs").value;
+            let box = document.getElementById("infoBox");
+
+            if (club === "robotics") {
+            box.innerHTML = `
+                <Strong>Robotics Club</strong><br><br><br>
+                
+                <b>Description:</b> Helps students explore in the field of technology, engineering, and coding. Further develop the students creativity, skills, and critical thinking.<br><br>
+                <b>Meeting Time:</b> Every Monday, from 3:00 to 4:00 pm<br><br>
+                <b>Activities:</b> Building robots, Programming websites, and Competitions<br><br>
+                <b>Location:</b> Computer Lab<br><br>
+                <b>Teacher:</b> Mr. Smith<br><br>
+                <b>Number of Members:</b> 15<br><br>
+                <b>Category:</b> Academic
+
+            `;
+            box.style.display = "block";
+            }
+            else if (club === "mathematics") {
+                box.innerHTML = `
+                <Strong>Mathematics Club</strong><br><br><br>
+
+                <b>Description:</b> Helps students improve and excel in understanding math concepts and problems. This promotes the students logical thinking, confidence, and problem-solving skills.<br><br>
+                <b>Meeting Time:</b> Every Tuesday, from 2:30 to 3:30 pm<br><br>
+                <b>Activities:</b> Problem solving, Math competitions, and Disucssions<br><br>
+                <b>Location:</b> Class Room 412<br><br>
+                <b>Teacher:</b> Ms. William<br><br>
+                <b>Number of Members:</b> 10<br><br>
+                <b>Category:</b> Academic
+
+            `;
+            box.style.display = "block";
+            }
+            else if (club === "science") {
+                box.innerHTML = `
+                <Strong>Science Club</strong><br><br><br>
+                
+                <b>Description:</b> Helps students explore and discover chemistry, physics, biology, and astronomy through experiments and trials. This further develops the students curiosity and problem-solving skills.<br><br>
+                <b>Meeting Time:</b> Every Wednesday, from 3:00 to 4:00 pm<br><br>
+                <b>Activities:</b> Experiemnts, demonstrations, and Projects<br><br>
+                <b>Location:</b> Science Lab<br><br>
+                <b>Teacher:</b> Ms. Curie<br><br>
+                <b>Number of Members:</b> 15<br><br>
+                <b>Category:</b> Academic
+            
+            `;
+            box.style.display = "block";
+            }
+            else if (club === "music") {
+                box.innerHTML = `
+                <Strong>Music Club</strong><br><br><br>
+
+                <b>Description:</b> Further develop the musical talents students have within themselves and enjoy music. Members will learn, practice, and share music together as one supportive group.<br><br>
+                <b>Meeting Time:</b> Every Thursday, from 3:30 to 4:30 pm<br><br>
+                <b>Activities:</b> Singing activities, Performances, and Practices<br><br>
+                <b>Location:</b> Music Room<br><br>
+                <b>Teacher:</b> Ms. Nadia<br><br>
+                <b>Number of Members:</b> 20<br><br>
+                <b>Category:</b> Special
+            `;
+            box.style.display = "block";
+            }
+            else if (club === "art") {
+                box.innerHTML = `
+                <Strong>Art Club</strong><br><br><br>
+
+                <b>Description:</b> Helps students improve and explore their creativity through various arts. It both develop and promote their artistic skills, creativity, and imagination through fun art projects and competitions.<br><br>
+                <b>Meeting Time:</b> Every Friday, from 2:00 to 3:00 pm<br><br>
+                <b>Activities:</b> Sketching, Crafting, and Activities<br><br>
+                <b>Location:</b> Arts room<br><br>
+                <b>Teacher:</b> Mr. Smith<br><br>
+                <b>Number of Members:</b> 10<br><br>
+                <b>Category:</b> Special
+            
+            `;
+            box.style.display = "block"
+            }
+            else {
+                box.style.display = "none";
+                return;
+            }
+        }
+    </script>
+
+    <script type="py" src="club.py"></script>
+</body>
+</html>
